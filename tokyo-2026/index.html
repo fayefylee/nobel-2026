@@ -106,7 +106,7 @@ h1.sp{color:var(--sp)}
 @media (max-width:420px){.item{grid-template-columns:84px 12px 1fr;gap:6px}.card{padding:18px 12px}}
 </style>
 
-<style id="tk">.tabs{flex-wrap:nowrap;gap:6px}.tab{flex:1 1 0;min-width:0;padding:6px 2px}.tab b{font-size:1rem}.tab small{font-size:.72rem}</style><style id="ckcss">
+<style id="ckcss">
 .vsw{display:flex;gap:4px;padding:4px;margin:0 auto 14px;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 .vsw button{flex:1;white-space:nowrap;padding-inline:6px!important;border:0;background:none;padding:8px 10px;border-radius:9px;font-weight:600;color:var(--mute)}
 .vsw button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -188,7 +188,43 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .st-unit>h3{margin-top:6px;color:color-mix(in srgb,var(--uc) 75%,var(--ink));border-bottom-color:var(--uc)}
 .st-ub{font-size:.72rem;border:1px solid var(--uc);background:color-mix(in srgb,var(--uc) 14%,var(--card));color:color-mix(in srgb,var(--uc) 75%,var(--ink));border-radius:6px;padding:0 8px;line-height:1.6;white-space:nowrap}
 </style>
-<div class="wrap" id="app">
+<style id="tk">:root{--bg:#eef2ec;--card:#ffffff;--ink:#1f2a24;--mute:#66736b;--line:#d5ddd6;--accent:#2f6b4f;--accent-ink:#fff;--warn:#b07a1f;--hl:#f4f1e6;--main:#e4efe7;--tab:#fff;--input:#fff;--sp:#2b4c7e;--spk:#2f6b4f;--alt-bg:#f7efdc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--card:#1c241f;--ink:#e6ece8;--mute:#9aa8a0;--line:#34413a;--accent:#6fbf93;--accent-ink:#0f1612;--warn:#e0b05a;--hl:#262b22;--main:#1f3329;--tab:#222c26;--input:#141a17;--sp:#8fb0e6;--spk:#6fbf93;--alt-bg:#2e2a1c}}
+body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.card{border:0;border-radius:20px;padding:0 0 18px;box-shadow:0 6px 24px rgba(30,60,45,.10);overflow:hidden}
+#view{padding:0}
+#view>h1,#view>.meta,#view>.people{text-align:left;margin-left:0;margin-right:0}
+#view>h1{background:linear-gradient(135deg,var(--accent),#4f8f62);color:#fff;font-size:1.25rem;line-height:1.45;padding:22px 20px 18px;margin:0;font-family:"Noto Serif TC","Songti TC",serif;letter-spacing:.04em}
+#view>h1.sp{background:linear-gradient(135deg,var(--sp),#4a6fa8);color:#fff}
+#view>.meta{padding:12px 20px 0;font-size:.95rem!important;color:var(--accent);font-weight:700}
+#view>.people{display:flex;flex-wrap:wrap;gap:4px 16px;padding:4px 20px 0;font-size:.85rem}
+#view>.tools{justify-content:flex-start;padding:12px 20px 0}
+.tools button{border-radius:999px;padding:4px 14px;font-size:.85rem}
+#sharep,#list,#todo,#upd,#tabs{margin-left:16px;margin-right:16px}
+.tabs{flex-wrap:nowrap;gap:6px;margin-top:16px;margin-bottom:16px}
+.tab{flex:1 1 0;min-width:0;padding:0 0 6px;border-radius:12px;overflow:hidden;border-color:var(--line)}
+.tab small{order:-1;display:block;width:100%;background:var(--hl);font-size:.7rem;padding:3px 0;margin-bottom:4px;color:var(--mute)}
+.tab b{font-size:1rem}
+.tab.on{background:var(--accent);border-color:var(--accent)}
+.tab.on small{background:rgba(0,0,0,.15);color:#fff;opacity:1}
+.tab.sp,.tab.sp small{color:var(--sp);border-color:var(--sp)}
+.tab.sp.on{background:var(--sp);color:#fff}.tab.sp.on small{color:#fff;background:rgba(0,0,0,.15)}
+.dot{display:none}
+.item,.big .item,.cp .item{grid-template-columns:58px 1fr;gap:10px;margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;background:var(--tab)}
+.item.hl{background:var(--hl);border-color:var(--line);border-left-color:var(--warn)}
+.item.main{background:var(--main);border-color:var(--line);border-left-color:var(--accent)}
+.time{text-align:left;color:var(--accent);font-size:.85rem;padding-top:2px}
+.time em{display:inline-block;margin-top:4px;font-size:.65rem;color:#fff;background:var(--accent);border-radius:999px;padding:0 6px}
+.big .item{grid-template-columns:110px 1fr}
+.cp .item{grid-template-columns:62px 1fr;padding:4px 8px;margin-bottom:4px}
+.upd{font-size:.78rem}
+.vsw{border-radius:999px;border:0;box-shadow:0 2px 10px rgba(30,60,45,.08)}
+.vsw button{border-radius:999px}
+.ck-sec h3{border-bottom-color:var(--accent)}
+#ckCard,#stCard,#fdCard{padding:22px 18px}
+.time em{display:table}
+#meta{white-space:normal}
+</style><div class="wrap" id="app">
 <div class="vsw" role="tablist" aria-label="切換檢視">
 <button role="tab" id="vsw-schedule" data-v="schedule" aria-selected="true">行程表</button>
 <button role="tab" hidden id="vsw-staff" data-v="staff" aria-selected="false">人員分配</button>
