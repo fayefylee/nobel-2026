@@ -224,6 +224,7 @@ body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei"
 #ckCard,#stCard,#fdCard{padding:22px 18px}
 .time em{display:table}
 #meta{white-space:normal}
+#webBar,#pubBar{display:none!important}
 </style><div class="wrap" id="app">
 <div class="vsw" role="tablist" aria-label="切換檢視">
 <button role="tab" id="vsw-schedule" data-v="schedule" aria-selected="true">行程表</button>
@@ -267,7 +268,7 @@ body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei"
 </div>
 <div class="card" id="fdCard" hidden>
 <div class="ck-head"><h1 style="margin-bottom:4px">相關資料</h1><p class="meta" style="margin:0">出差相關的資料與連結</p></div>
-<div class="ck-tool"><span class="ck-pct" id="fdCount"></span><button class="pri" id="fdAdd" hidden>＋ 新增資料夾</button><span class="ck-ro" id="fdRo" hidden>僅供查閱</span></div>
+<div class="ck-tool"><span class="ck-pct" id="fdCount"></span><button class="pri" id="fdAdd" hidden>＋ 新增資料</button><span class="ck-ro" id="fdRo" hidden>僅供查閱</span></div>
 <div id="fdList"><div class="empty">正在載入…</div></div>
 <div class="ck-status" id="fdStatus"></div>
 </div>
@@ -321,7 +322,7 @@ body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei"
 </dialog>
 <dialog class="ck-dlg" id="fdDlg">
 <form id="fdForm">
-<h3 id="fdDlgT">新增資料夾</h3>
+<h3 id="fdDlgT">新增資料</h3>
 <label class="f"><span>名稱</span><input type="text" id="fde-name" required maxlength="80" placeholder="例如：量子之間 興見未來展區資料"></label>
 <label class="f"><span>連結</span><input type="url" id="fde-url" required maxlength="600" placeholder="https://drive.google.com/drive/folders/…"></label>
 <label class="f"><span>說明（選填）</span><input type="text" id="fde-note" maxlength="200"></label>
@@ -597,7 +598,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function host(u){try{var h=new URL(u).hostname.replace(/^www\./,"");return h==="drive.google.com"?"Google 雲端硬碟":h}catch(e){return""}}
 function render(){g("fdAdd").hidden=!canW;g("fdRo").hidden=canW;g("fdCount").textContent=items.length?items.length+" 個連結":"";
 var L=g("fdList");L.textContent="";
-if(!items.length){L.append(el("div","empty",canW?"還沒有資料夾。按「新增資料夾」貼上雲端連結。":"還沒有資料。"));return}
+if(!items.length){L.append(el("div","empty",canW?"還沒有資料。按「新增資料」貼上連結。":"還沒有資料。"));return}
 var ul=el("ul","fd-ul");
 items.slice().sort(function(a,b){return(!!a.pinBottom-!!b.pinBottom)||((a.order||0)-(b.order||0))}).forEach(function(it){
 var li=el("li","fd-li"+(it.pinBottom?" pin":"")),b=el("div","fd-b"),a=el("a",null,it.name);a.href=it.url;a.target="_blank";a.rel="noopener";b.append(a);
@@ -606,7 +607,7 @@ li.append(el("span","fd-ico"),b);
 if(canW){var e=el("button",null,"編輯");e.type="button";e.addEventListener("click",function(){openEd(it)});li.append(e)}
 ul.append(li)});L.append(ul)}
 function err(e){if(e&&e.code==="invalid_argument"){canW=false;render();g("fdStatus").textContent="你目前只有查閱權限，無法修改。"}else g("fdStatus").textContent="儲存失敗，請稍後再試。"+(e&&e.code?"（"+e.code+"）":"")}
-function openEd(it){ed=it||null;cDel=false;g("fdDlgT").textContent=it?"編輯資料夾":"新增資料夾";g("fde-name").value=it?it.name:"";g("fde-url").value=it?it.url:"";g("fde-note").value=it&&it.note||"";g("fde-pin").checked=!!(it&&it.pinBottom);g("fde-vis").value=it&&it.vis||"team";
+function openEd(it){ed=it||null;cDel=false;g("fdDlgT").textContent=it?"編輯資料":"新增資料";g("fde-name").value=it?it.name:"";g("fde-url").value=it?it.url:"";g("fde-note").value=it&&it.note||"";g("fde-pin").checked=!!(it&&it.pinBottom);g("fde-vis").value=it&&it.vis||"team";
 g("fdeErr").textContent="";g("fde-del").hidden=!it;g("fde-del").textContent="刪除";g("fdDlg").showModal();g("fde-name").focus()}
 g("fdForm").addEventListener("submit",async function(ev){ev.preventDefault();
 var d={name:g("fde-name").value.trim(),url:g("fde-url").value.trim(),note:g("fde-note").value.trim(),pinBottom:g("fde-pin").checked,vis:g("fde-vis").value};
