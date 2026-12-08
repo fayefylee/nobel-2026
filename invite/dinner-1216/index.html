@@ -44,8 +44,9 @@ body{background:radial-gradient(ellipse at top,#1d3d6b 0%,#0a1830 70%) fixed;col
 .info{margin-top:.8em;width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(0,148,211,.45);border-radius:12px;padding:.3em .7em}
 .info .r{display:flex;align-items:center;gap:.8em;padding:.42em 0;text-align:left}
 .info .r+.r{border-top:1px solid rgba(255,255,255,.1)}
-.info .k{flex:0 0 2.6em;height:2.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;
+.info .k{flex:0 0 3em;height:3em;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;
   background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:700;font-size:.78em}
+.info .k small{font-size:.62em;letter-spacing:.06em;opacity:.9;font-weight:700}
 .info b{display:block;color:#fff;font-size:1.02em;letter-spacing:.02em}
 .info em{display:block;font-style:normal;color:#9fb6d6;font-size:.78em;line-height:1.35}
 .links{display:flex;gap:.5em;margin-top:.7em;width:100%}
@@ -60,6 +61,7 @@ body{background:radial-gradient(ellipse at top,#1d3d6b 0%,#0a1830 70%) fixed;col
   display:flex;flex-direction:column;font-size:calc(var(--pw) / 26);overflow-y:auto}
 .rsvp h2{font-family:"Noto Serif TC",serif;font-size:2em;text-align:center;letter-spacing:.4em;color:var(--head);margin-left:.4em;line-height:1.2}
 .rsvp h2 small{display:block;letter-spacing:.2em;font-size:.45em;color:#4c7eb9;margin-left:-.4em}
+.rsvp .sub i{font-style:normal;font-size:.9em;color:#4c7eb9}
 .rsvp .sub{text-align:center;font-size:.8em;color:#4f6680;margin:.4em 0 .4em;line-height:1.5}
 .rsvp label.f{display:block;font-weight:700;margin:.65em 0 .3em;color:var(--head)}
 .rsvp label.f i{font-style:normal;font-weight:400;color:#4c7eb9;font-size:.8em;margin-left:.4em}
@@ -113,8 +115,8 @@ button.send:disabled{opacity:.6}
         <i>You are cordially invited to the Symposium Dinner</i></div>
 
       <div class="info">
-        <div class="r"><span class="k">時間</span><span><b>2026 年 12 月 16 日（三）17:30</b><em>Wednesday, December 16, 2026 · 5:30 PM</em></span></div>
-        <div class="r"><span class="k">地點</span><span><b>全國大飯店 4 樓 貴賓樓 黃寶廳</b><em>Hotel National · 4F · Taichung</em></span></div>
+        <div class="r"><span class="k">時間<small>TIME</small></span><span><b>2026 年 12 月 16 日（三）17:30</b><em>Wednesday, December 16, 2026 · 5:30 PM</em></span></div>
+        <div class="r"><span class="k">地點<small>VENUE</small></span><span><b>全國大飯店 4 樓 貴賓樓 黃寶廳</b><em>Hotel National · 4F · Taichung</em></span></div>
       </div>
 
       <div class="links">
@@ -131,7 +133,7 @@ button.send:disabled{opacity:.6}
   <section class="page rsvp" aria-label="回函">
     <form id="form" novalidate>
       <h2>回函<small>R.S.V.P.</small></h2>
-      <div class="sub">敬請撥冗回覆，以利安排席次與餐點</div>
+      <div class="sub">敬請撥冗回覆，以利安排席次與餐點<br><i>Kindly reply so we may arrange seating and meals.</i></div>
 
       <label class="f" for="name">姓名<i>Name</i></label>
       <input type="text" id="name" name="name" autocomplete="name" placeholder="請輸入姓名 Your name" required>
@@ -150,7 +152,7 @@ button.send:disabled{opacity:.6}
 
       <div class="q off" id="mealQ">
         <div class="qt">2. 飲食<i>Meal preference</i></div>
-        <div class="qd">出席者請選擇，以利準備餐點</div>
+        <div class="qd">出席者請選擇，以利準備餐點 · For attendees only</div>
         <div class="opts">
           <label><input type="radio" name="meal" value="葷食"><span>葷食<small>Regular</small></span></label>
           <label><input type="radio" name="meal" value="素食"><span>素食<small>Vegetarian</small></span></label>
